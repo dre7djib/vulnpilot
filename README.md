@@ -24,7 +24,7 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
    ollama serve
    ollama pull bge-m3
    ```
-2. `cp .env.example .env`, puis remplir la clé OpenAI, Neon, R2 et Langfuse.
+2. `cp .env.example .env`, puis remplir la clé Anthropic, Neon, R2 et Langfuse.
 3. `docker compose up` : crée la base simulée, puis ouvre Dagster sur http://localhost:3000.
 
 Sans Docker : `pip install -e ".[dev]"`, `python data/seed_sqlite.py`, `python scripts/download_corpus.py`.

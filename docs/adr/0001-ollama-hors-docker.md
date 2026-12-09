@@ -7,7 +7,7 @@
 Les embeddings bge-m3 tournent en local via Ollama, sans coût. La machine de développement est un Mac Apple Silicon avec 8 Go de RAM. Sur Mac, Docker s'exécute dans une machine virtuelle Linux qui n'a pas accès au GPU Apple (Metal).
 
 ## Décision
-Ollama est lancé directement sur le Mac (`ollama serve`). Les conteneurs l'appellent via `http://host.docker.internal:11434` (variable `OLLAMA_BASE_URL`). Le LLM, lui, passe par une API cloud (ADR 0003) : un modèle de génération local de 8B ne tient pas confortablement dans 8 Go à côté de Docker.
+Ollama est lancé directement sur le Mac (`ollama serve`). Les conteneurs l'appellent via `http://host.docker.internal:11434` (variable `OLLAMA_BASE_URL`). Le LLM, lui, passe par l'API Anthropic (ADR 0003) : un modèle de génération local de 8B ne tient pas confortablement dans 8 Go à côté de Docker.
 
 ## Conséquences
 - Embeddings accélérés par le GPU, sans réserver de mémoire à la VM Docker pour le modèle.
