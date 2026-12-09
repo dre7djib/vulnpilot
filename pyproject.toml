@@ -12,6 +12,7 @@ dependencies = [
   "pymupdf>=1.24",
   "psycopg[binary]>=3.2",
   "pgvector>=0.3",
+  "numpy>=1.26",
   "reportlab>=4.2",
   "anthropic>=1.0",
   "fastmcp>=2.3",
@@ -26,3 +27,11 @@ dev = ["pytest>=8"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+# Le dépôt a plusieurs dossiers de code à la racine : on liste explicitement les paquets Python.
+[tool.setuptools.packages.find]
+include = ["pipeline*", "retrieval*", "evals*", "data*", "scripts*", "agents*", "mcp_servers*", "app*"]

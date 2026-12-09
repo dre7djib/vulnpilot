@@ -9,9 +9,9 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
 
 | Étape du jalon | État |
 | --- | --- |
-| 1. Squelette et `docker compose up` | en cours |
-| 2. Corpus (20 PDF + manifeste) | script prêt, téléchargement à lancer |
-| 3. Pipeline Dagster raw → curated → index | asset `raw_documents` prêt |
+| 1. Squelette et `docker compose up` | fait |
+| 2. Corpus (20 PDF + manifeste) | fait (URL ANSSI corrigées) |
+| 3. Pipeline Dagster raw → curated → index | `raw_documents`, `curated_chunks`, `vector_index` |
 | 4. Jeu de test (25 cas vérifiés à la main) | format prêt, 2 cas exemples |
 | 5. Baseline (dense seul, un agent) | métriques codées et testées |
 | 6. Démo (citation vérifiée, SQLite, approbation, abstention) | base SQLite simulée prête |
@@ -27,6 +27,8 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
 2. `cp .env.example .env`, puis remplir la clé Anthropic, Neon, R2 et Langfuse.
 3. `docker compose up` : crée la base simulée, puis ouvre Dagster sur http://localhost:3000.
 
+Dans Dagster, matérialiser les 3 assets (*Materialize all*) : téléchargement, découpage, puis index dans Neon. Le bilan (documents obtenus, chunks, taille de la base) s'affiche dans les métadonnées de chaque asset.
+
 Sans Docker : `pip install -e ".[dev]"`, `python data/seed_sqlite.py`, `python scripts/download_corpus.py`.
 
 ## Tests
@@ -34,6 +36,8 @@ Sans Docker : `pip install -e ".[dev]"`, `python data/seed_sqlite.py`, `python s
 ```
 pytest
 ```
+
+Le test d'intégration de l'index tourne si `TEST_DATABASE_URL` pointe vers un Postgres avec pgvector (sinon il est ignoré).
 
 ## Organisation
 

@@ -1,5 +1,6 @@
 # Corpus du jalon : 20 PDF (13 publics + 7 internes fictifs).
-# url_checked: true = URL vue sur une page officielle ou un moteur de recherche le 9 déc. 2026.
+# url_checked: true = téléchargement réussi le 9 déc. 2026 (les guides ANSSI ont migré de cyber.gouv.fr
+# vers messervices.cyber.gouv.fr/documents-guides/ : l'ancienne URL renvoie une page HTML).
 # Toutes les URL sont revérifiées au premier téléchargement (scripts/download_corpus.py),
 # et le hash SHA-256 est figé dans manifest.json.
 # status: current | superseded (document remplacé, gardé comme piège)
@@ -9,7 +10,7 @@ documents:
     title: "NIST SP 800-61 Rev. 2 - Computer Security Incident Handling Guide"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -43,7 +44,7 @@ documents:
     title: "NIST SP 800-92 - Guide to Computer Security Log Management"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -54,7 +55,7 @@ documents:
     title: "NIST SP 800-30 Rev. 1 - Guide for Conducting Risk Assessments"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -65,7 +66,7 @@ documents:
     title: "NIST SP 800-115 - Technical Guide to Information Security Testing and Assessment"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -76,7 +77,7 @@ documents:
     title: "NIST SP 800-150 - Guide to Cyber Threat Information Sharing"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -87,7 +88,7 @@ documents:
     title: "NIST SP 800-128 - Guide for Security-Focused Configuration Management of Information Systems"
     source: nist
     url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-128.pdf
-    url_checked: false
+    url_checked: true
     license: "US public domain (NIST)"
     lang: en
     doc_type: guide
@@ -97,8 +98,8 @@ documents:
   - id: anssi-admin-securisee-v3
     title: "ANSSI - Recommandations relatives à l'administration sécurisée des systèmes d'information (v3)"
     source: anssi
-    url: https://cyber.gouv.fr/sites/default/files/2018/04/anssi-guide-admin_securisee_si_v3-0.pdf
-    url_checked: false
+    url: https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-admin_securisee_si_v3-0.pdf
+    url_checked: true
     license: "Licence Ouverte 2.0 (usage non commercial)"
     lang: fr
     doc_type: guide
@@ -108,7 +109,7 @@ documents:
   - id: anssi-linux-v2
     title: "ANSSI - Recommandations de configuration d'un système GNU/Linux (v2.0)"
     source: anssi
-    url: https://cyber.gouv.fr/sites/default/files/document/fr_np_linux_configuration-v2.0.pdf
+    url: https://messervices.cyber.gouv.fr/documents-guides/fr_np_linux_configuration-v2.0.pdf
     url_checked: true
     license: "Licence Ouverte 2.0 (usage non commercial)"
     lang: fr
@@ -119,7 +120,7 @@ documents:
   - id: anssi-journalisation
     title: "ANSSI - Recommandations de sécurité pour l'architecture d'un système de journalisation"
     source: anssi
-    url: https://cyber.gouv.fr/sites/default/files/2022/01/anssi-guide-recommandations_securite_architecture_systeme_journalisation.pdf
+    url: https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-recommandations_securite_architecture_systeme_journalisation.pdf
     url_checked: true
     license: "Licence Ouverte 2.0 (usage non commercial)"
     lang: fr
@@ -130,7 +131,7 @@ documents:
   - id: anssi-supervision
     title: "ANSSI - Piloter un projet de supervision de la sécurité"
     source: anssi
-    url: https://cyber.gouv.fr/sites/default/files/document/anssi_supervision_piloter_un_projet_de_supervision_1.0.pdf
+    url: https://messervices.cyber.gouv.fr/documents-guides/anssi_supervision_piloter_un_projet_de_supervision_1.0.pdf
     url_checked: true
     license: "Licence Ouverte 2.0 (usage non commercial)"
     lang: fr
