@@ -10,3 +10,5 @@ evals/reports/*.json
 !evals/reports/.gitkeep
 .pytest_cache/
 dagster_home/
+._*
+.DS_Store
