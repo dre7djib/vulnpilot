@@ -13,7 +13,7 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
 | 2. Corpus (20 PDF + manifeste) | fait (URL ANSSI corrigées) |
 | 3. Pipeline Dagster raw → curated → index | `raw_documents`, `curated_chunks`, `vector_index` |
 | 4. Jeu de test (25 cas vérifiés à la main) | 25 cas rédigés, vérification manuelle en cours |
-| 5. Baseline (dense seul, un agent) | métriques codées et testées |
+| 5. Baseline (dense seul, un agent) | `evals/run_baseline.py` prêt, mesure à lancer |
 | 6. Démo (citation vérifiée, SQLite, approbation, abstention) | base SQLite simulée prête |
 | 7. Rendu du jalon | à faire |
 

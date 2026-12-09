@@ -18,7 +18,7 @@ Règle : les prédictions sont écrites **avant** chaque mesure, puis comparées
 Échecs attendus : question en français sur un document NIST en anglais ; question citant un nom de serveur (mal rapproché par la recherche dense).
 
 ### Résultats
-(à remplir après `python evals/run_baseline.py`)
+(à remplir après `python evals/run_baseline.py` : copier le tableau de evals/reports/baseline-<date>.md)
 
 ### Analyse des échecs
 
