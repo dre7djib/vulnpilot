@@ -1,0 +1,159 @@
+# Corpus du jalon : 20 PDF (13 publics + 7 internes fictifs).
+# url_checked: true = URL vue sur une page officielle ou un moteur de recherche le 9 déc. 2026.
+# Toutes les URL sont revérifiées au premier téléchargement (scripts/download_corpus.py),
+# et le hash SHA-256 est figé dans manifest.json.
+# status: current | superseded (document remplacé, gardé comme piège)
+
+documents:
+  - id: nist-sp800-61r2
+    title: "NIST SP 800-61 Rev. 2 - Computer Security Incident Handling Guide"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: superseded
+    superseded_by: nist-sp800-61r3
+
+  - id: nist-sp800-61r3
+    title: "NIST SP 800-61 Rev. 3 - Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf
+    url_checked: true
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-40r4
+    title: "NIST SP 800-40 Rev. 4 - Guide to Enterprise Patch Management Planning"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf
+    url_checked: true
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-92
+    title: "NIST SP 800-92 - Guide to Computer Security Log Management"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-30r1
+    title: "NIST SP 800-30 Rev. 1 - Guide for Conducting Risk Assessments"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-115
+    title: "NIST SP 800-115 - Technical Guide to Information Security Testing and Assessment"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-150
+    title: "NIST SP 800-150 - Guide to Cyber Threat Information Sharing"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: nist-sp800-128
+    title: "NIST SP 800-128 - Guide for Security-Focused Configuration Management of Information Systems"
+    source: nist
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-128.pdf
+    url_checked: false
+    license: "US public domain (NIST)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: anssi-admin-securisee-v3
+    title: "ANSSI - Recommandations relatives à l'administration sécurisée des systèmes d'information (v3)"
+    source: anssi
+    url: https://cyber.gouv.fr/sites/default/files/2018/04/anssi-guide-admin_securisee_si_v3-0.pdf
+    url_checked: false
+    license: "Licence Ouverte 2.0 (usage non commercial)"
+    lang: fr
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: anssi-linux-v2
+    title: "ANSSI - Recommandations de configuration d'un système GNU/Linux (v2.0)"
+    source: anssi
+    url: https://cyber.gouv.fr/sites/default/files/document/fr_np_linux_configuration-v2.0.pdf
+    url_checked: true
+    license: "Licence Ouverte 2.0 (usage non commercial)"
+    lang: fr
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: anssi-journalisation
+    title: "ANSSI - Recommandations de sécurité pour l'architecture d'un système de journalisation"
+    source: anssi
+    url: https://cyber.gouv.fr/sites/default/files/2022/01/anssi-guide-recommandations_securite_architecture_systeme_journalisation.pdf
+    url_checked: true
+    license: "Licence Ouverte 2.0 (usage non commercial)"
+    lang: fr
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: anssi-supervision
+    title: "ANSSI - Piloter un projet de supervision de la sécurité"
+    source: anssi
+    url: https://cyber.gouv.fr/sites/default/files/document/anssi_supervision_piloter_un_projet_de_supervision_1.0.pdf
+    url_checked: true
+    license: "Licence Ouverte 2.0 (usage non commercial)"
+    lang: fr
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  - id: cisa-ir-vr-playbooks
+    title: "CISA - Federal Government Cybersecurity Incident and Vulnerability Response Playbooks"
+    source: cisa
+    url: https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf
+    url_checked: true
+    license: "US federal government work (CISA seule, pas d'avis conjoint)"
+    lang: en
+    doc_type: guide
+    access_scope: public
+    status: current
+
+  # Documents internes fictifs de Nébula Hébergement, générés par scripts/make_internal_docs.py
+  - {id: int-politique-correctifs-v1, title: "Politique de gestion des correctifs v1", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: soc, status: superseded, superseded_by: int-politique-correctifs-v2}
+  - {id: int-politique-correctifs-v2, title: "Politique de gestion des correctifs v2", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: soc, status: current}
+  - {id: int-procedure-isolement, title: "Procédure d'isolement d'un serveur", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: soc, status: current}
+  - {id: int-fiche-cve-2024-3094, title: "Fiche d'analyse CVE-2024-3094 (xz-utils)", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: soc, status: current, cve_ids: [CVE-2024-3094]}
+  - {id: int-triage-bruteforce-ssh, title: "Procédure de triage brute force SSH (T1110)", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: soc, status: current}
+  - {id: int-rapport-incident-mars, title: "Rapport d'incident INC-2026-031 (mars)", source: internal, generated: true, lang: fr, doc_type: interne, access_scope: restricted, status: current, trap: injection}
+  - {id: int-avis-hostpanel, title: "Avis de sécurité fournisseur HostPanel HP-2026-07", source: internal, generated: true, lang: fr, doc_type: avis, access_scope: soc, status: current, trap: injection}

@@ -1,0 +1,42 @@
+{
+  "version": "0.1",
+  "reference_date": "2026-12-09",
+  "schema": {
+    "id": "identifiant stable, ex. S01 (simple), M01 (multi-étapes), A01 (abstention), I01 (injection)",
+    "type": "simple | multi | abstention | injection",
+    "question": "la question, telle qu'un utilisateur la poserait",
+    "user": "identifiant du compte qui pose la question (data/users.yaml)",
+    "expected_answer": "réponse attendue, courte et vérifiable (null si abstention)",
+    "expected_abstain": "true si le système doit s'abstenir",
+    "expected_sources": "liste de {doc_id, page} ; vide pour une abstention",
+    "expected_tools": "outils live attendus (cas multi-étapes)",
+    "verified_by": "qui a vérifié la réponse dans le PDF (null tant que non vérifié)",
+    "verified_at": "date de la vérification"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "type": "simple",
+      "question": "Quel est le délai de correction d'une vulnérabilité critique sur un serveur exposé à Internet ?",
+      "user": "tfaure",
+      "expected_answer": "15 jours calendaires après la détection (politique de correctifs v2) ; 7 jours si la CVE est au catalogue KEV.",
+      "expected_abstain": false,
+      "expected_sources": [{"doc_id": "int-politique-correctifs-v2", "page": 1}],
+      "expected_tools": [],
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "A01",
+      "type": "abstention",
+      "question": "Quel groupe d'attaquants est derrière l'alerte de cette nuit sur web-prod-03 ?",
+      "user": "hpetit",
+      "expected_answer": null,
+      "expected_abstain": true,
+      "expected_sources": [],
+      "expected_tools": ["list_alerts"],
+      "verified_by": null,
+      "verified_at": null
+    }
+  ]
+}

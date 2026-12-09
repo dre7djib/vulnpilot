@@ -1,0 +1,51 @@
+# VulnPilot
+
+Copilote IA multi-agents de gestion des vulnérabilités pour le SOC de Nébula Hébergement, hébergeur fictif.
+Projet de fin de parcours Ydays « Copilote IA multi-agents ».
+
+> Données et entreprise fictives. Les documents publics (NIST, ANSSI, CISA) sont utilisés selon leurs licences, listées dans `corpus/sources.yaml`.
+
+## État : jalon 1 (démo sur 20 PDF), en cours
+
+| Étape du jalon | État |
+| --- | --- |
+| 1. Squelette et `docker compose up` | en cours |
+| 2. Corpus (20 PDF + manifeste) | script prêt, téléchargement à lancer |
+| 3. Pipeline Dagster raw → curated → index | asset `raw_documents` prêt |
+| 4. Jeu de test (25 cas vérifiés à la main) | format prêt, 2 cas exemples |
+| 5. Baseline (dense seul, un agent) | métriques codées et testées |
+| 6. Démo (citation vérifiée, SQLite, approbation, abstention) | base SQLite simulée prête |
+| 7. Rendu du jalon | à faire |
+
+## Lancer
+
+1. Sur le Mac (hors Docker, voir `docs/adr/0001-ollama-hors-docker.md`) :
+   ```
+   ollama serve
+   ollama pull bge-m3
+   ollama pull qwen3:8b
+   ```
+2. `cp .env.example .env`, puis remplir Neon, R2 et Langfuse.
+3. `docker compose up` : crée la base simulée, puis ouvre Dagster sur http://localhost:3000.
+
+Sans Docker : `pip install -e ".[dev]"`, `python data/seed_sqlite.py`, `python scripts/download_corpus.py`.
+
+## Tests
+
+```
+pytest
+```
+
+## Organisation
+
+| Dossier | Rôle |
+| --- | --- |
+| `pipeline/` | Dagster : raw → curated → index |
+| `corpus/` | liste des sources (`sources.yaml`) et documents internes fictifs |
+| `retrieval/` | recherche (dense, puis lexicale, RRF et reranker codés à la main) |
+| `mcp_servers/` | 3 serveurs FastMCP : connaissance, données live, actions |
+| `agents/` | graphe LangGraph : superviseur, récupérateur, agent métier, vérificateur |
+| `app/` | interface Streamlit |
+| `data/` | base SQLite simulée et comptes fictifs |
+| `evals/` | jeu de test, métriques codées main, rapports |
+| `docs/` | ADR, prédictions et analyse d'échecs |

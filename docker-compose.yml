@@ -1,0 +1,29 @@
+# Une seule commande : docker compose up
+# Ollama n'est PAS dans le compose : sur Mac, Docker n'a pas accès au GPU Apple.
+# Lancer `ollama serve` sur le Mac ; les conteneurs l'appellent via host.docker.internal.
+
+x-app: &app
+  build: .
+  env_file: .env
+  volumes:
+    - ./data:/data
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  # Crée la base SQLite simulée (5 tables, 5 scénarios), puis s'arrête.
+  seed:
+    <<: *app
+    command: python data/seed_sqlite.py --db /data/live.db
+
+  # Pipeline Dagster raw -> curated -> index (interface sur http://localhost:3000)
+  dagster:
+    <<: *app
+    command: dagster dev -h 0.0.0.0 -p 3000 -m pipeline.definitions
+    ports:
+      - "3000:3000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+  # Étape 6 du jalon : serveurs FastMCP (knowledge, live_data, actions), API du graphe, interface Streamlit.

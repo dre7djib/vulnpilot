@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/raw/
+data/curated/
+data/*.db
+corpus/internal/build/
+evals/reports/*.json
+!evals/reports/.gitkeep
+.pytest_cache/
+dagster_home/

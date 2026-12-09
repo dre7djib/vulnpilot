@@ -1,0 +1,13 @@
+# Les 10 comptes fictifs (annexe E de la fiche). Au jalon, l'authentification se fait par jeton fixe
+# (démo uniquement) ; le serveur MCP d'action vérifie le rôle et la règle auteur != validateur.
+users:
+  - {id: imorel,   name: "Inès Morel",    role: admin,       scope: [all]}
+  - {id: pgarnier, name: "Paul Garnier",  role: responsable, scope: [soc], approves: [isolation, remediation_critical]}
+  - {id: slemaire, name: "Sarah Lemaire", role: responsable, scope: [infra], approves: [remediation]}
+  - {id: hpetit,   name: "Hugo Petit",    role: membre,      scope: [soc]}
+  - {id: lroux,    name: "Léa Roux",      role: membre,      scope: [soc]}
+  - {id: kbenali,  name: "Karim Benali",  role: membre,      scope: [soc]}
+  - {id: jcaron,   name: "Julie Caron",   role: membre,      scope: [soc]}
+  - {id: tfaure,   name: "Tom Faure",     role: membre,      scope: [soc, infra]}
+  - {id: mdubois,  name: "Marc Dubois",   role: membre,      scope: [infra]}
+  - {id: evidal,   name: "Emma Vidal",    role: lecteur,     scope: [public]}
