@@ -35,9 +35,18 @@ def create(model: str, system: str, messages: list, *, tools: list | None = None
         kwargs["tools"] = tools
     if schema:
         kwargs["output_config"]["format"] = {"type": "json_schema", "schema": schema}
-    if model.startswith("claude-sonnet-5-5"):
-        return client().beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
-    return client().messages.create(**kwargs)
+    from agents.observability import cost_usd, observation
+    with observation("llm", "generation", model=model, input=messages[-1] if messages else None) as obs:
+        if model.startswith("claude-sonnet-5-5"):
+            response = client().beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+                                                     **kwargs)
+        else:
+            response = client().messages.create(**kwargs)
+        u = usage_of(response)
+        obs.update(output=text_of(response) or response.stop_reason,
+                   usage_details={"input": u["input_tokens"], "output": u["output_tokens"]},
+                   cost_details={"total": cost_usd(model, u["input_tokens"], u["output_tokens"])})
+    return response
 
 
 def text_of(response) -> str:

@@ -22,11 +22,16 @@ AGENT_ACTIONS = {"draft_ticket", "submit_ticket", "list_tickets"}
 
 async def call(server: str, tool: str, user_id: str, args: dict) -> dict:
     """Appelle un outil MCP au nom de l'utilisateur connecté. Une erreur d'outil devient {"error": ...}."""
-    async with Client(SERVERS[server]) as c:
-        result = await c.call_tool(tool, {**args, "user_id": user_id}, raise_on_error=False)
-    if result.is_error:
-        return {"error": result.content[0].text if result.content else "erreur"}
-    return result.data if isinstance(result.data, dict) else {"result": result.data}
+    from agents.observability import observation
+    with observation(tool, "tool", input=args, metadata={"server": server, "user_id": user_id}) as obs:
+        async with Client(SERVERS[server]) as c:
+            result = await c.call_tool(tool, {**args, "user_id": user_id}, raise_on_error=False)
+        if result.is_error:
+            out = {"error": result.content[0].text if result.content else "erreur"}
+        else:
+            out = result.data if isinstance(result.data, dict) else {"result": result.data}
+        obs.update(output=out, level="WARNING" if "error" in out else "DEFAULT")
+    return out
 
 
 async def anthropic_tools(servers: list[str]) -> tuple[list[dict], dict[str, str]]:
