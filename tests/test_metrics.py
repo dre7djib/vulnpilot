@@ -1,6 +1,6 @@
 import pytest
 
-from evals.metrics import abstention_recall, citation_exactness, recall_at_k, reciprocal_rank
+from evals.metrics import Fraction, abstention_recall, citation_exactness, recall_at_k, reciprocal_rank
 
 A, B, C, D = ("a", 1), ("b", 2), ("c", 3), ("d", 4)
 
@@ -38,3 +38,7 @@ def test_citation_exactness_ignores_whitespace_only():
         ("sous quinze jours", "appliqué sous 15 jours"),
     ])
     assert (f.num, f.den) == (1, 2)
+
+
+def test_fraction_without_cases_is_not_a_percentage():
+    assert str(Fraction(0, 0)) == "n/a (0 cas)"

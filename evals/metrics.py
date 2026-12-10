@@ -53,6 +53,8 @@ class Fraction:
         return 100.0 * self.num / self.den if self.den else 0.0
 
     def __str__(self) -> str:
+        if not self.den:  # aucun cas concerné : un pourcentage n'aurait pas de sens
+            return "n/a (0 cas)"
         return f"{self.num}/{self.den} ({self.pct:.1f} %)".replace(".", ",")
 
 

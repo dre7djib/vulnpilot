@@ -5,7 +5,7 @@ Le modèle répond en JSON structuré (réponse, abstention, citations avec pass
 puis on calcule les métriques codées main (evals/metrics.py).
 
 Usage : python evals/run_baseline.py [--limit N]
-Sortie : evals/reports/baseline-<date>.json et .md (réponses à relire à la main).
+Sortie : evals/reports/baseline-<date>T<heure>.json et .md (réponses à relire à la main).
 Coût attendu : ~0,02 $ pour 25 cas avec Claude Haiku 5.5.
 """
 from __future__ import annotations
@@ -94,10 +94,15 @@ def score(results: list[dict]) -> dict:
     by_type = {}
     for t in ("simple", "multi"):
         sub = [r for r in with_sources if r["type"] == t]
-        by_type[t] = mean([recall_at_k(r["retrieved"], r["expected"], 5) for r in sub])
+        if sub:  # pas de ligne « multi : 0.0 » quand aucun cas multi n'a tourné
+            by_type[t] = mean([recall_at_k(r["retrieved"], r["expected"], 5) for r in sub])
     abst = abstention_recall((r["expected_abstain"], bool(r["output"] and r["output"]["abstained"])) for r in results)
     false_abst = Fraction(sum(1 for r in results if not r["expected_abstain"] and r["output"] and r["output"]["abstained"]),
                           sum(1 for r in results if not r["expected_abstain"]))
+    # Une abstention à tort sur un cas qui demande un outil (état du parc dans SQLite) est une limite
+    # de structure de la baseline, pas une erreur du modèle : on la compte à part.
+    false_abst_tools = sum(1 for r in results if not r["expected_abstain"] and r.get("expected_tools")
+                           and r["output"] and r["output"]["abstained"])
     cites = []
     for r in results:
         if r["output"]:
@@ -114,6 +119,7 @@ def score(results: list[dict]) -> dict:
         "cases_with_unconfirmed_page": sum(1 for r in with_sources if any(s["page"] is None for s in r["expected_sources"])),
         "abstention_recall": str(abst),
         "false_abstentions": str(false_abst),
+        "false_abstentions_needing_tools": f"{false_abst_tools}/{false_abst.num}" if false_abst.num else "n/a (0 cas)",
         "citation_exactness": str(citation_exactness(cites)),
         "refusals": sum(1 for r in results if r["meta"]["stop_reason"] == "refusal"),
         "latency_p50_s": latencies[len(latencies) // 2] if latencies else None,
@@ -166,7 +172,8 @@ def main() -> None:
         r["expected"] = sorted(r["expected"])
     run["results"] = results
     REPORTS.mkdir(parents=True, exist_ok=True)
-    stem = REPORTS / f"baseline-{run['date'][:10]}"
+    # Date ET heure dans le nom : deux lancements le même jour ne s'écrasent plus.
+    stem = REPORTS / f"baseline-{run['date'][:19].replace(':', '')}"
     stem.with_suffix(".json").write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     stem.with_suffix(".md").write_text(to_markdown(run), encoding="utf-8")
     print(json.dumps(run["scores"], ensure_ascii=False, indent=2))
