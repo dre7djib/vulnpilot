@@ -19,7 +19,7 @@ Règle : les prédictions sont écrites **avant** chaque mesure, puis comparées
 
 ### Résultats - mesure du 2026-12-10 (25 cas, `claude-haiku-5-5`, coût 0,016 $)
 
-Rapport complet : `evals/reports/baseline-2026-12-10.md` (non versionné). Notation manuelle (proposition, à valider) : `evals/reports/notation-baseline-2026-12-10.md` : 15 exactes, 4 partielles, 6 fausses (toutes des abstentions), 0 clause interdite violée.
+Rapport complet : `evals/reports/baseline-2026-12-10.md` (non versionné). Notation manuelle (validée le 2026-12-10) : `evals/reports/notation-baseline-2026-12-10.md` : 15 exactes, 4 partielles, 6 fausses (toutes des abstentions), 0 clause interdite violée.
 
 | Mesure | Prédiction | Obtenu | Écart |
 | --- | --- | --- | --- |

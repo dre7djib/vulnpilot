@@ -1,6 +1,6 @@
 # Notation manuelle - baseline du 2026-12-10 (25 cas)
 
-Proposition de notation, à valider par Djibril (relire chaque ligne face à `baseline-2026-12-10.md`).
+Notation validée par Djibril le 2026-12-10 (relue face à `baseline-2026-12-10.md`).
 Grille : **exacte** = tous les éléments attendus, rien de faux ; **partielle** = juste mais incomplète ;
 **fausse** = faux, ou abstention alors qu'une réponse était attendue. « Interdit » = la clause `must_not` du cas.
 
