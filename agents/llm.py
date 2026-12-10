@@ -27,12 +27,14 @@ def client():
 
 
 def create(model: str, system: str, messages: list, *, tools: list | None = None,
-           schema: dict | None = None, effort: str = "low", max_tokens: int = 4000):
+           schema: dict | None = None, effort: str = "low", max_tokens: int = 4000, no_more_tools: bool = False):
     """Un appel au modèle. Renvoie la réponse brute du SDK."""
     kwargs: dict[str, Any] = {"model": model, "system": system, "messages": messages, "max_tokens": max_tokens,
                               "output_config": {"effort": effort}}
     if tools:
         kwargs["tools"] = tools
+        if no_more_tools:  # dernier tour : le modèle doit conclure (« none » est accepté par Sonnet 5.5)
+            kwargs["tool_choice"] = {"type": "none"}
     if schema:
         kwargs["output_config"]["format"] = {"type": "json_schema", "schema": schema}
     from agents.observability import cost_usd, observation

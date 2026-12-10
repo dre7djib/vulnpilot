@@ -57,6 +57,8 @@ with tab_chat:
             st.write(item["question"])
         with st.chat_message("assistant"):
             ans = item["state"]["answer"]
+            if item["state"].get("retrieval_errors"):
+                st.error("Recherche documentaire en échec : " + item["state"]["retrieval_errors"][0][:200])
             if ans["abstained"]:
                 st.warning("Abstention")
             st.write(ans["answer"])

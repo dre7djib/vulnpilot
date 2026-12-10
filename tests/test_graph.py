@@ -142,3 +142,51 @@ def test_check_citations_rules():
     probs = G.check_citations({"abstained": False, "citations": [{"source_id": "v1", "quote": "30 jours"}]}, passages, [])
     assert "remplacé" in probs[0]
     assert G.check_citations({"abstained": True, "citations": []}, passages, []) == []
+
+
+def test_retry_never_recreates_a_ticket(monkeypatch):
+    """Bug vu en démo : après un rejet du vérificateur, le 2e essai recréait un ticket déjà soumis."""
+    draft_args = {"type": "remediation", "hostname": "web-prod-03", "action": "Revenir à xz-utils 5.4.x",
+                  "justification": "KEV", "citations": ["fiche:p1:c0:x"], "cve_id": "CVE-2024-3094", "cvss": 10.0}
+    fake = FakeLLM(
+        supervisor=[text({**PLAN_LIVE, "needs_action": True})],
+        business=[tool_use(("draft_ticket", draft_args)), tool_use(("submit_ticket", {"ticket_id": "TCK-0001"})),
+                  text({"answer": "Fait.", "abstained": False,
+                        "citations": [{"source_id": "T2", "quote": "citation inventée"}]}),
+                  text({"answer": "Ticket TCK-0001 soumis.", "abstained": False,
+                        "citations": [{"source_id": "T2", "quote": '"status": "pending"'}]})],
+        judge=[text(OK)])
+    _, _, state = run(fake, monkeypatch, question="Prépare et soumets le ticket xz pour web-prod-03")
+    second_attempt_tools = [t for role, t in fake.calls if role == "agent métier"][3]
+    assert not {"draft_ticket", "submit_ticket"} & {t["name"] for t in second_attempt_tools}
+    assert state["attempts"] == 2 and "__interrupt__" in state
+    import os, sqlite3
+    assert sqlite3.connect(os.environ["SQLITE_PATH"]).execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 1
+
+
+def test_last_round_forces_a_conclusion(monkeypatch):
+    """Bug vu en démo : « trop d'appels d'outils » ; au dernier tour, le modèle doit conclure sans outil."""
+    seen = []
+    loop = [tool_use(("list_alerts", {"hostname": "web-prod-03"}))] * G.MAX_TOOL_ROUNDS
+    final = text({"answer": "Trois alertes.", "abstained": False,
+                  "citations": [{"source_id": "T1", "quote": '"id": "ALR-1001"'}]})
+    fake = FakeLLM(supervisor=[text({**PLAN_LIVE, "needs_docs": False})], business=loop + [final], judge=[text(OK)])
+
+    def spy(model, system, messages, **kw):
+        seen.append(kw.get("no_more_tools", False))
+        return fake(model, system, messages, **kw)
+    _, _, state = run(spy, monkeypatch)
+    assert not state["answer"]["abstained"]
+    assert seen[1:-1] == [False] * G.MAX_TOOL_ROUNDS + [True]
+
+
+def test_retrieval_error_is_visible(monkeypatch):
+    from mcp_servers.knowledge import server as k
+
+    def broken(query, scopes, k):
+        raise ConnectionError("Ollama injoignable")
+    monkeypatch.setattr(k, "_search", broken)
+    fake = FakeLLM(supervisor=[text({**PLAN_LIVE, "needs_live_data": False})],
+                   business=[text({"answer": "Je ne peux pas répondre.", "abstained": True, "citations": []})])
+    _, _, state = run(fake, monkeypatch)
+    assert state["retrieval_errors"] and "errors" in state["trace"][1]
