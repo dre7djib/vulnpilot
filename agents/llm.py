@@ -14,6 +14,7 @@ from typing import Any
 
 FAST = os.getenv("LLM_MODEL_FAST", "claude-haiku-5-5")
 STRONG = os.getenv("LLM_MODEL_STRONG", "claude-sonnet-5-5")
+TIMEOUT_S = float(os.getenv("LLM_TIMEOUT", "60"))
 _client = None
 
 
@@ -21,7 +22,7 @@ def client():
     global _client
     if _client is None:
         import anthropic
-        _client = anthropic.Anthropic()
+        _client = anthropic.Anthropic(timeout=TIMEOUT_S)
     return _client
 
 
