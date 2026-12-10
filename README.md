@@ -12,9 +12,9 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
 | 1. Squelette et `docker compose up` | fait |
 | 2. Corpus (20 PDF + manifeste) | fait (URL ANSSI corrigées) |
 | 3. Pipeline Dagster raw → curated → index | `raw_documents`, `curated_chunks`, `vector_index` |
-| 4. Jeu de test (25 cas vérifiés à la main) | 25 cas rédigés, vérification manuelle en cours |
-| 5. Baseline (dense seul, un agent) | `evals/run_baseline.py` prêt, mesure à lancer |
-| 6. Démo (citation vérifiée, SQLite, approbation, abstention) | base SQLite simulée prête |
+| 4. Jeu de test (25 cas vérifiés à la main) | fait |
+| 5. Baseline (dense seul, un agent) | fait : `docs/predictions.md` |
+| 6. Démo (citation vérifiée, SQLite, approbation, abstention) | outils MCP, graphe, interface : `docs/demo.md` |
 | 7. Rendu du jalon | à faire |
 
 ## Lancer
@@ -25,11 +25,16 @@ Projet de fin de parcours Ydays « Copilote IA multi-agents ».
    ollama pull bge-m3
    ```
 2. `cp .env.example .env`, puis remplir la clé Anthropic, Neon, R2 et Langfuse.
-3. `docker compose up` : crée la base simulée, puis ouvre Dagster sur http://localhost:3000.
+3. `docker compose up` : crée la base simulée, ouvre Dagster sur http://localhost:3000 et l'interface sur http://localhost:8501.
 
 Dans Dagster, matérialiser les 3 assets (*Materialize all*) : téléchargement, découpage, puis index dans Neon. Le bilan (documents obtenus, chunks, taille de la base) s'affiche dans les métadonnées de chaque asset.
 
 Sans Docker : `pip install -e ".[dev]"`, `python data/seed_sqlite.py`, `python scripts/download_corpus.py`.
+
+## Démo
+
+Scénario pas à pas (5 minutes) : `docs/demo.md`. En ligne de commande :
+`docker compose exec app python -m agents.cli --user tfaure "La CVE-2024-3094 touche-t-elle nos serveurs ?"`
 
 ## Tests
 

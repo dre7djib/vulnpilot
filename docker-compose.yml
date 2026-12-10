@@ -27,4 +27,13 @@ services:
       seed:
         condition: service_completed_successfully
 
-  # Étape 6 du jalon : serveurs FastMCP (knowledge, live_data, actions), API du graphe, interface Streamlit.
+  # Interface de démo : copilote, validations par un 2e compte, tickets et audit (http://localhost:8501).
+  # Les 3 serveurs MCP tournent dans le même processus (transport en mémoire), voir ADR 0004.
+  app:
+    <<: *app
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501 --browser.gatherUsageStats false
+    ports:
+      - "8501:8501"
+    depends_on:
+      seed:
+        condition: service_completed_successfully

@@ -24,6 +24,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from agents import llm, tools
+from agents.observability import traced
 
 MAX_ATTEMPTS = 2      # essais de l'agent métier avant abstention
 MAX_TOOL_ROUNDS = 6   # tours d'outils par essai (évite les boucles infinies)
@@ -66,6 +67,7 @@ PLAN_SCHEMA = {
 }
 
 
+@traced("superviseur", "agent")
 def supervisor(state: State) -> dict:
     response = llm.create(llm.FAST, SUPERVISOR_SYSTEM, [{"role": "user", "content": state["question"]}],
                           schema=PLAN_SCHEMA, effort="low", max_tokens=1000)
@@ -77,6 +79,7 @@ def supervisor(state: State) -> dict:
 
 # --- récupérateur ---------------------------------------------------------------
 
+@traced("récupérateur", "retriever")
 async def retriever(state: State) -> dict:
     if not state["plan"].get("needs_docs", True):
         return {"passages": [], "trace": [{"step": "récupérateur", "skipped": True}]}
@@ -128,6 +131,7 @@ def _passages_block(passages: list[dict]) -> str:
         f' injection_suspected="{str(p["injection_suspected"]).lower()}">\n{p["text"]}\n</extrait>' for p in passages)
 
 
+@traced("agent métier", "agent")
 async def business_agent(state: State) -> dict:
     plan = state["plan"]
     servers = (["live_data"] if plan.get("needs_live_data") or plan.get("needs_action") else []) + \
@@ -212,6 +216,7 @@ def check_citations(answer: dict, passages: list[dict], calls: list[dict]) -> li
     return problems
 
 
+@traced("vérificateur", "evaluator")
 def verifier(state: State) -> dict:
     answer = state["answer"]
     problems = check_citations(answer, state.get("passages", []), state.get("tool_calls", []))
@@ -240,6 +245,7 @@ def after_verifier(state: State) -> str:
     return "business_agent" if state["attempts"] < MAX_ATTEMPTS else "abstain"
 
 
+@traced("abstention", "guardrail")
 def abstain(state: State) -> dict:
     reasons = "; ".join(state["verdict"]["problems"][:3])
     return {"answer": {"answer": f"Je préfère ne pas répondre : ma réponse n'a pas passé la vérification ({reasons}).",
@@ -249,6 +255,7 @@ def abstain(state: State) -> dict:
 
 # --- validation humaine -----------------------------------------------------------
 
+@traced("validation humaine", "guardrail")
 async def approval(state: State) -> dict:
     """Pause du graphe : l'interface montre le ticket et renvoie la décision d'un humain.
 
