@@ -190,3 +190,20 @@ def test_retrieval_error_is_visible(monkeypatch):
                    business=[text({"answer": "Je ne peux pas répondre.", "abstained": True, "citations": []})])
     _, _, state = run(fake, monkeypatch)
     assert state["retrieval_errors"] and "errors" in state["trace"][1]
+
+
+def test_only_one_ticket_per_request(monkeypatch):
+    """Vu en démo : l'agent avait créé un ticket d'isolement non demandé en plus de la remédiation."""
+    base = {"hostname": "web-prod-03", "justification": "KEV", "citations": ["fiche:p1:c0:x"]}
+    fake = FakeLLM(
+        supervisor=[text({**PLAN_LIVE, "needs_action": True})],
+        business=[tool_use(("draft_ticket", {**base, "type": "remediation", "action": "Revenir à 5.4.x"}),
+                           ("draft_ticket", {**base, "type": "isolation", "action": "Isoler"})),
+                  tool_use(("submit_ticket", {"ticket_id": "TCK-0001"})),
+                  text({"answer": "Ticket TCK-0001 soumis.", "abstained": False,
+                        "citations": [{"source_id": "T3", "quote": '"status": "pending"'}]})],
+        judge=[text(OK)])
+    _, _, state = run(fake, monkeypatch, question="Prépare et soumets le ticket de remédiation xz pour web-prod-03")
+    assert "Un seul ticket" in state["tool_calls"][1]["output"]["error"]
+    import os, sqlite3
+    assert sqlite3.connect(os.environ["SQLITE_PATH"]).execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 1
