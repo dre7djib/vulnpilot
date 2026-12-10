@@ -7,7 +7,7 @@ x-app: &app
   env_file: .env
   volumes:
     - ./data:/data
-    - ./evals/reports:/app/evals/reports  # rapports d'éval visibles directement sur le Mac
+    - ./evals/reports:/app/evals/reports
   extra_hosts:
     - "host.docker.internal:host-gateway"
 

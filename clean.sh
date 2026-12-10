@@ -1,0 +1,1 @@
+find . -name '._*' -not -path './.git/*' -delete
